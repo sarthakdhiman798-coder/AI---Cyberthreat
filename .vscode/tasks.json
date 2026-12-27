@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open sensor dashboard",
+      "type": "process",
+      "command": "${env:APPDATA}\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe",
+      "args": ["dashboard.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sensor project tests",
+      "type": "process",
+      "command": "${env:APPDATA}\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe",
+      "args": ["-m", "unittest", "-v"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sensor simulation",
+      "type": "process",
+      "command": "${env:APPDATA}\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe",
+      "args": ["sensor_agents.py", "--samples", "2000", "--seed", "42", "--output", "results"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run sensor project",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Sensor project tests", "Sensor simulation"],
+      "runOptions": { "runOn": "folderOpen" },
+      "problemMatcher": []
+    }
+  ]
+}

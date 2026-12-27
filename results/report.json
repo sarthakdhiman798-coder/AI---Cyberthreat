@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "sensor_trust": [
+    0.972,
+    0.915,
+    0.849
+  ],
+  "threshold": 2,
+  "metrics": {
+    "samples": 2000,
+    "true_positive": 351,
+    "true_negative": 1621,
+    "false_positive": 28,
+    "false_negative": 0,
+    "accuracy": 0.986,
+    "precision": 0.9261213720316622,
+    "recall": 1.0,
+    "false_positive_rate": 0.016979987871437233,
+    "mean_decision_us": 9.85495,
+    "p95_decision_us": 5.1
+  }
+}
